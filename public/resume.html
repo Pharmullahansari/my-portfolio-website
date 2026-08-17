@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmullah Ansari - Resume</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;850&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS v4 CDN for styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Print-specific style configurations */
+    @media print {
+      body {
+        background-color: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+      @page {
+        margin: 1.2cm 1.5cm;
+      }
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+
+  <!-- Floating Navigation Panel (Hidden during Print) -->
+  <div class="no-print sticky top-0 w-full bg-white/80 backdrop-blur-md border-b border-slate-200 py-3 shadow-sm z-50">
+    <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
+      <a href="/" class="text-violet-600 hover:text-violet-750 font-semibold text-sm flex items-center gap-1.5 transition-colors">
+        &larr; Back to Portfolio
+      </a>
+      <div class="flex gap-3">
+        <button 
+          onclick="window.print()" 
+          class="px-5 py-2 bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm rounded-lg shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center gap-1.5"
+        >
+          🖨️ Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Resume Canvas -->
+  <div class="max-w-4xl mx-auto my-8 bg-white p-8 sm:p-12 shadow-md print-shadow-none rounded-xl border border-slate-100 print:border-none print:my-0 print:p-0">
+    
+    <!-- Executive Header Section -->
+    <header class="border-b-2 border-slate-900 pb-6 mb-6">
+      <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Pharmullah Ansari</h1>
+          <h2 class="text-lg font-semibold text-violet-600 mt-1">Full Stack Developer & Software Engineer</h2>
+        </div>
+        
+        <!-- Contact details -->
+        <div class="text-xs sm:text-sm text-slate-600 space-y-1 sm:text-right font-medium">
+          <p>📍 Dehradun, India</p>
+          <p>📧 <a href="mailto:pharmullahansai2076@gmail.com" class="hover:underline text-violet-600">pharmullahansai2076@gmail.com</a></p>
+          <p>🔗 <a href="https://www.linkedin.com/in/pharmullah-ansari-9114412b4/" target="_blank" class="hover:underline text-violet-600">linkedin.com/in/pharmullah-ansari</a></p>
+          <p>💻 <a href="https://github.com/Pharmullahansari" target="_blank" class="hover:underline text-violet-600">github.com/Pharmullahansari</a></p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Resume Columns Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      
+      <!-- LEFT COLUMN: Summary, Experience, Projects -->
+      <div class="md:col-span-8 space-y-6">
+        
+        <!-- Profile Summary -->
+        <section class="space-y-2">
+          <h3 class="text-md font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 flex items-center gap-2">
+            Profile Summary
+          </h3>
+          <p class="text-sm text-slate-650 leading-relaxed text-justify">
+            Passionate and detail-oriented Full Stack Developer specializing in building responsive web applications, designing efficient database schemas, and writing secure APIs. Proficient in frontend frameworks (React) and backend technologies (Node.js, Express) with solid hands-on experience in managing SQL and relational databases. Driven by clean code and robust security practices like JWT authentication and role-based permissions.
+          </p>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="space-y-4">
+          <h3 class="text-md font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1">
+            Work Experience
+          </h3>
+          <div class="space-y-4">
+            <!-- Full Time Experience -->
+            <div class="space-y-1">
+              <div class="flex justify-between items-baseline text-sm">
+                <h4 class="font-bold text-slate-800">Software Developer (Full Time)</h4>
+                <span class="text-xs font-semibold text-violet-600 bg-violet-50 px-2 py-0.5 rounded">April 2026 - Present</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-500">NRS Solutions I.T. And Peripherals Pvt. Ltd. | Dehradun, Uttarakhand, India</p>
+              <ul class="list-disc list-inside text-xs text-slate-655 space-y-1 pl-1 mt-1.5 leading-relaxed">
+                <li>Building and maintaining enterprise full-stack software products and modules.</li>
+                <li>Architecting SQL Server databases and optimizing queries, indexes, and stored procedures.</li>
+                <li>Structuring secure REST APIs with JWT authentication and granular Role-Based Access Control (RBAC).</li>
+              </ul>
+            </div>
+
+            <!-- Internship Experience -->
+            <div class="space-y-1">
+              <div class="flex justify-between items-baseline text-sm">
+                <h4 class="font-bold text-slate-800">Software Developer Intern</h4>
+                <span class="text-xs font-semibold text-violet-600 bg-violet-50 px-2 py-0.5 rounded">Jan 2026 - April 2026</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-500">NRS Solutions I.T. And Peripherals Pvt. Ltd. | Dehradun, Uttarakhand, India</p>
+              <ul class="list-disc list-inside text-xs text-slate-655 space-y-1 pl-1 mt-1.5 leading-relaxed">
+                <li>Assisted in frontend UI layouts in React, writing responsive styles and components.</li>
+                <li>Optimized relational database queries and assisted senior engineers on schema models.</li>
+                <li>Collaborated on backend API endpoints, user authentication flows, and validations.</li>
+              </ul>
+            </div>
+
+            <!-- Freelance Experience -->
+            <div class="space-y-1">
+              <div class="flex justify-between items-baseline text-sm">
+                <h4 class="font-bold text-slate-800">Full Stack Developer (Freelance)</h4>
+                <span class="text-xs font-semibold text-violet-600 bg-violet-50 px-2 py-0.5 rounded">2025 - Present</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-500">Independent Contractor | Dehradun, India</p>
+              <ul class="list-disc list-inside text-xs text-slate-655 space-y-1 pl-1 mt-1.5 leading-relaxed">
+                <li>Designing and building custom responsive web applications for regional clients.</li>
+                <li>Architecting PostgreSQL database models and implementing secure user logins.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="space-y-4">
+          <h3 class="text-md font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1">
+            Key Projects
+          </h3>
+
+          <div class="space-y-4">
+            <div class="space-y-1">
+              <h4 class="text-sm font-bold text-slate-800">Employee Management System</h4>
+              <p class="text-xs text-slate-500 font-medium">Stack: React, Node.js, Express, PostgreSQL, JWT, RBAC</p>
+              <p class="text-xs text-slate-650 leading-relaxed text-justify mt-1">
+                Designed a secure, enterprise-level admin portal to manage employee structures, calculate salary payrolls, track leave submissions, and verify attendances. Configured robust Role-Based Access Control (RBAC) levels for administrators, managers, and standard employees.
+              </p>
+            </div>
+
+            <div class="space-y-1">
+              <h4 class="text-sm font-bold text-slate-800">PMU e-DPR (Daily Progress Report)</h4>
+              <p class="text-xs text-slate-500 font-medium">Stack: React, Tailwind CSS, Express, SQL Server, REST API</p>
+              <p class="text-xs text-slate-655 leading-relaxed text-justify mt-1">
+                Built an electronic logging application designed for Project Management Units to track construction progress, submit daily logs, handle photo logs, flag bottlenecks, and export structured PDF reports for stakeholders.
+              </p>
+            </div>
+
+            <div class="space-y-1">
+              <h4 class="text-sm font-bold text-slate-800">The Times Nepal News Portal</h4>
+              <p class="text-xs text-slate-500 font-medium">Stack: React, CSS, Node.js, PostgreSQL, REST API</p>
+              <p class="text-xs text-slate-655 leading-relaxed text-justify mt-1">
+                Developed a responsive news portal featuring dynamic category filtration, news article lookup, categorization indexing, and subscription integrations.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Skills, Education, Services -->
+      <div class="md:col-span-4 space-y-6">
+        
+        <!-- Core Tech Skills -->
+        <section class="space-y-4">
+          <h3 class="text-md font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1">
+            Technical Skills
+          </h3>
+          
+          <div class="space-y-3">
+            <div>
+              <h4 class="text-xs font-bold uppercase text-slate-500 mb-1">Frontend</h4>
+              <div class="flex flex-wrap gap-1">
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">React</span>
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">JavaScript</span>
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">HTML5 / CSS3</span>
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">Tailwind CSS</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-xs font-bold uppercase text-slate-500 mb-1">Backend & API</h4>
+              <div class="flex flex-wrap gap-1">
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">Node.js</span>
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">Express</span>
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">REST APIs</span>
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">JWT Auth</span>
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">RBAC Security</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-xs font-bold uppercase text-slate-500 mb-1">Databases</h4>
+              <div class="flex flex-wrap gap-1">
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">PostgreSQL</span>
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">SQL Server</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-xs font-bold uppercase text-slate-500 mb-1">Tools & Workflows</h4>
+              <div class="flex flex-wrap gap-1">
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">Git / GitHub</span>
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">VS Code</span>
+                <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">Postman</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Education Section -->
+        <section class="space-y-3">
+          <h3 class="text-md font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1">
+            Education
+          </h3>
+          <div class="space-y-3">
+            <div class="space-y-0.5">
+              <h4 class="text-xs font-bold text-slate-800">B.Tech in Computer Science & Engineering</h4>
+              <p class="text-[10px] text-slate-500 font-medium">DIT University, Uttarakhand, India</p>
+              <p class="text-[10px] text-violet-600 font-semibold mt-0.5">Batch of 2022 - 2026</p>
+            </div>
+            <div class="space-y-0.5">
+              <h4 class="text-xs font-bold text-slate-800">12th Grade (High School)</h4>
+              <p class="text-[10px] text-slate-500 font-medium">National Infotech College, Parsa, Nepal</p>
+              <p class="text-[10px] text-violet-600 font-semibold mt-0.5">Batch of 2020 - 2021</p>
+            </div>
+            <div class="space-y-0.5">
+              <h4 class="text-xs font-bold text-slate-800">10th Grade (Secondary School)</h4>
+              <p class="text-[10px] text-slate-500 font-medium">Shree Nepal National Higher Secondary School, Parsa, Nepal</p>
+              <p class="text-[10px] text-violet-600 font-semibold mt-0.5">Class of 2019</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Core Domains -->
+        <section class="space-y-3">
+          <h3 class="text-md font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1">
+            Core Expertise
+          </h3>
+          <ul class="text-xs text-slate-650 space-y-1.5 list-disc list-inside leading-relaxed pl-0.5">
+            <li>Modern Web App Architecture</li>
+            <li>Relational DB Modeling</li>
+            <li>REST API Integrations</li>
+            <li>Auth & Access Control Rules</li>
+          </ul>
+        </section>
+
+      </div>
+
+    </div>
+
+    <!-- Footer Declaration -->
+    <footer class="border-t border-slate-200 pt-4 mt-8 text-center text-[10px] text-slate-400 font-mono">
+      <span>Pharmullah Ansari - Professional Software Developer Resume</span>
+    </footer>
+
+  </div>
+
+</body>
+</html>
