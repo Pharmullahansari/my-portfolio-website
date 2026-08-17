@@ -6,6 +6,14 @@ Built with a high-fidelity visual design, dynamic dark/light mode toggle, and ri
 
 ---
 
+## 📸 Website Preview
+
+| Light Mode | Dark Mode |
+| --- | --- |
+| ![Light Mode](./src/assets/light-mode.png) | ![Dark Mode](./src/assets/dark-mode.png) |
+
+---
+
 ## 🛠️ Tech Stack & Tools
 
 - **Frontend Core:** React 19 (Hooks, Context, State Management)
