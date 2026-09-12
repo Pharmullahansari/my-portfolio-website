@@ -14,7 +14,7 @@ export const personalInfo = {
   avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=300&h=300', // Premium default profile avatar
   bio: 'A passionate Full Stack Developer with experience in building responsive web applications, designing efficient database schemas, and writing secure APIs. I enjoy transforming complex problems into elegant, user-friendly digital solutions.',
   careerGoal: 'To leverage my expertise in frontend development, backend systems, and database management to build robust, scalable applications that solve real-world problems and deliver exceptional user experiences.',
-  email: 'pharmullahansai2076@gmail.com',
+  email: 'pharmullahansari2076@gmail.com',
   phone: '+977-9876543210', // Recruiter-friendly public contact info (Nepal placeholder code or customizable)
   location: 'Dehradun, India',
   github: 'https://github.com/Pharmullahansari',

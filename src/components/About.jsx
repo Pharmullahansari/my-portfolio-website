@@ -47,20 +47,20 @@ const About = () => {
 
               {/* Core Engineering Pillars */}
               <div className="pt-4 border-t border-slate-200/50 dark:border-slate-800/50">
-                <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                <h4 className="font-display font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
                   Core Engineering Pillars
                 </h4>
-                <div class="flex flex-wrap gap-2.5">
-                  <span class="px-3 py-1 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-350 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-semibold shadow-sm">
+                <div className="flex flex-wrap gap-2.5">
+                  <span className="px-3 py-1 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-350 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-semibold shadow-sm">
                     ⚡ Clean Code Architecture
                   </span>
-                  <span class="px-3 py-1 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-350 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-semibold shadow-sm">
+                  <span className="px-3 py-1 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-350 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-semibold shadow-sm">
                     🔒 JWT & RBAC Security
                   </span>
-                  <span class="px-3 py-1 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-350 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-semibold shadow-sm">
+                  <span className="px-3 py-1 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-350 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-semibold shadow-sm">
                     🚀 Query & DB Optimization
                   </span>
-                  <span class="px-3 py-1 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-350 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-semibold shadow-sm">
+                  <span className="px-3 py-1 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-350 border border-slate-200 dark:border-slate-800 rounded-lg text-xs font-semibold shadow-sm">
                     🎨 Responsive Aesthetics
                   </span>
                 </div>
@@ -135,7 +135,7 @@ const About = () => {
                   <span className="font-medium text-slate-800 dark:text-slate-200">React & API Architectures</span>
                 </div>
               </div>
-              <div class="pt-2 border-t border-slate-200/50 dark:border-slate-800/50">
+              <div className="pt-2 border-t border-slate-200/50 dark:border-slate-800/50">
                 <a
                   href={personalInfo.resume}
                   target="_blank"
@@ -170,13 +170,13 @@ const About = () => {
                   </h3>
                 </div>
                 <div className="space-y-2">
-                  <h4 class="font-display font-bold text-base sm:text-lg text-slate-805 dark:text-slate-200 leading-snug">
+                  <h4 className="font-display font-bold text-base sm:text-lg text-slate-805 dark:text-slate-200 leading-snug">
                     {education[0].degree}
                   </h4>
-                  <p class="font-sans text-sm text-slate-500 dark:text-slate-400">
+                  <p className="font-sans text-sm text-slate-500 dark:text-slate-400">
                     {education[0].university}
                   </p>
-                  <span class="inline-block px-3 py-1 text-xs font-semibold bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 rounded-full mt-2">
+                  <span className="inline-block px-3 py-1 text-xs font-semibold bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 rounded-full mt-2">
                     {education[0].year}
                   </span>
                 </div>

@@ -1,28 +1,69 @@
 import React, { useState } from 'react';
-import { FaEnvelope, FaMapMarkerAlt, FaPaperPlane, FaSpinner, FaCheckCircle, FaGithub, FaLinkedin } from 'react-icons/fa';
+import {
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaPaperPlane,
+  FaSpinner,
+  FaCheckCircle,
+  FaExclamationCircle,
+  FaGithub,
+  FaLinkedin,
+  FaRedo
+} from 'react-icons/fa';
 import { personalInfo } from '../data/portfolioData';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     subject: '',
-    message: ''
+    message: '',
+    _gotcha: '', // Hidden honeypot field to trap spam bots
   });
+
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [serverError, setServerError] = useState('');
+
+  // Email validation regex (RFC 5322 standard compliant basic pattern)
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  // Phone validation regex (allows optional +, country code, spaces, hyphens, parentheses)
+  const phoneRegex = /^[+]?[(]?[0-9]{1,4}[)]?[-\s./0-9]{6,20}$/;
 
   const validate = () => {
     const tempErrors = {};
-    if (!formData.name.trim()) tempErrors.name = 'Name is required';
+
+    if (!formData.name.trim()) {
+      tempErrors.name = 'Name is required';
+    } else if (formData.name.trim().length < 2) {
+      tempErrors.name = 'Name must be at least 2 characters';
+    }
+
     if (!formData.email.trim()) {
       tempErrors.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      tempErrors.email = 'Email is invalid';
+    } else if (!emailRegex.test(formData.email.trim())) {
+      tempErrors.email = 'Please enter a valid email address';
     }
-    if (!formData.subject.trim()) tempErrors.subject = 'Subject is required';
-    if (!formData.message.trim()) tempErrors.message = 'Message is required';
+
+    // Phone is optional, but if provided, it must be valid
+    if (formData.phone.trim() && !phoneRegex.test(formData.phone.trim())) {
+      tempErrors.phone = 'Please enter a valid phone number (e.g. +91 9876543210)';
+    }
+
+    if (!formData.subject.trim()) {
+      tempErrors.subject = 'Subject is required';
+    } else if (formData.subject.trim().length < 2) {
+      tempErrors.subject = 'Subject must be at least 2 characters';
+    }
+
+    if (!formData.message.trim()) {
+      tempErrors.message = 'Message is required';
+    } else if (formData.message.trim().length < 10) {
+      tempErrors.message = 'Message must be at least 10 characters';
+    }
+
     setErrors(tempErrors);
     return Object.keys(tempErrors).length === 0;
   };
@@ -30,31 +71,94 @@ const Contact = () => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear validation error when typing
+    
+    // Clear validation error when user types
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
+    // Clear server error when editing
+    if (serverError) {
+      setServerError('');
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setServerError('');
+
     if (!validate()) return;
 
     setSubmitting(true);
 
-    // Simulate sending email via service api
-    setTimeout(() => {
-      setSubmitting(false);
-      setSuccess(true);
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
+    try {
+      // Determine API URL (supports environment variable or Vite proxy / relative path)
+      const apiBaseUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+      const endpoint = apiBaseUrl ? `${apiBaseUrl}/api/contact` : '/api/contact';
+
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          subject: formData.subject.trim(),
+          message: formData.message.trim(),
+          _gotcha: formData._gotcha,
+        }),
       });
-      // Clear success message after 5 seconds
-      setTimeout(() => setSuccess(false), 5000);
-    }, 1500);
+
+      const data = await response.json().catch(() => null);
+
+      if (response.ok && data && data.success) {
+        setSuccess(true);
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          subject: '',
+          message: '',
+          _gotcha: '',
+        });
+        setErrors({});
+      } else {
+        // Handle server-side validation or delivery errors
+        if (data && data.errors && Array.isArray(data.errors)) {
+          const fieldErrors = {};
+          data.errors.forEach((err) => {
+            if (err.field) fieldErrors[err.field] = err.message;
+          });
+          setErrors(fieldErrors);
+        }
+        setServerError(
+          data?.message || 'Unable to send message. Please verify your details or try again later.'
+        );
+      }
+    } catch (err) {
+      console.error('[Contact Form Error]', err);
+      setServerError(
+        'Unable to connect to the server. Please check your internet connection or email me directly at ' +
+          personalInfo.email
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleResetSuccess = () => {
+    setSuccess(false);
+    setServerError('');
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      subject: '',
+      message: '',
+      _gotcha: '',
+    });
   };
 
   return (
@@ -145,16 +249,46 @@ const Contact = () => {
                     Message Sent Successfully!
                   </h3>
                   <p className="font-sans text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-sm">
-                    Thank you for reaching out. Your message has been sent successfully. I will get back to you shortly.
+                    Thank you for reaching out. Your message has been safely received and delivered to my inbox. I will get back to you shortly.
                   </p>
+                  <button
+                    type="button"
+                    onClick={handleResetSuccess}
+                    className="mt-4 flex items-center gap-2 px-5 py-2.5 bg-violet-600/10 hover:bg-violet-600/20 text-violet-600 dark:text-violet-400 font-semibold rounded-lg text-sm transition-all duration-200 cursor-pointer"
+                  >
+                    <FaRedo size={12} /> Send Another Message
+                  </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5 flex-1 flex flex-col justify-between">
+                <form onSubmit={handleSubmit} className="space-y-5 flex-1 flex flex-col justify-between" noValidate>
+                  
+                  {/* Honeypot Spam Trap (Hidden from genuine visitors) */}
+                  <div style={{ display: 'none', position: 'absolute', left: '-9999px' }} aria-hidden="true">
+                    <label htmlFor="_gotcha">Leave this field blank</label>
+                    <input
+                      type="text"
+                      name="_gotcha"
+                      id="_gotcha"
+                      value={formData._gotcha}
+                      onChange={handleChange}
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
+
+                  {/* Server Error Alert Banner */}
+                  {serverError && (
+                    <div className="p-4 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-sm flex items-start gap-3 animate-fade-in">
+                      <FaExclamationCircle className="mt-0.5 shrink-0" size={16} />
+                      <div className="flex-1 font-medium">{serverError}</div>
+                    </div>
+                  )}
+
                   <div className="space-y-4">
                     {/* Name Input */}
                     <div>
                       <label htmlFor="name" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wide">
-                        Your Name
+                        Your Name <span className="text-violet-500">*</span>
                       </label>
                       <input
                         type="text"
@@ -162,8 +296,9 @@ const Contact = () => {
                         id="name"
                         value={formData.name}
                         onChange={handleChange}
-                        className={`w-full px-4 py-3 rounded-lg border bg-white/50 dark:bg-slate-900/50 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all duration-200 ${
-                          errors.name ? 'border-rose-500' : 'border-slate-200 dark:border-slate-800'
+                        disabled={submitting}
+                        className={`w-full px-4 py-3 rounded-lg border bg-white/50 dark:bg-slate-900/50 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed ${
+                          errors.name ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20' : 'border-slate-200 dark:border-slate-800'
                         }`}
                         placeholder="John Doe"
                       />
@@ -173,7 +308,7 @@ const Contact = () => {
                     {/* Email Input */}
                     <div>
                       <label htmlFor="email" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wide">
-                        Your Email
+                        Your Email <span className="text-violet-500">*</span>
                       </label>
                       <input
                         type="email"
@@ -181,18 +316,42 @@ const Contact = () => {
                         id="email"
                         value={formData.email}
                         onChange={handleChange}
-                        className={`w-full px-4 py-3 rounded-lg border bg-white/50 dark:bg-slate-900/50 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all duration-200 ${
-                          errors.email ? 'border-rose-500' : 'border-slate-200 dark:border-slate-800'
+                        disabled={submitting}
+                        className={`w-full px-4 py-3 rounded-lg border bg-white/50 dark:bg-slate-900/50 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed ${
+                          errors.email ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20' : 'border-slate-200 dark:border-slate-800'
                         }`}
                         placeholder="john@example.com"
                       />
                       {errors.email && <p className="text-rose-500 text-xs mt-1 font-medium">{errors.email}</p>}
                     </div>
 
+                    {/* Phone Input (Optional) */}
+                    <div>
+                      <div className="flex justify-between items-center mb-1.5">
+                        <label htmlFor="phone" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">
+                          Phone Number
+                        </label>
+                        <span className="text-[11px] text-slate-400 dark:text-slate-500 font-normal">Optional</span>
+                      </div>
+                      <input
+                        type="tel"
+                        name="phone"
+                        id="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        disabled={submitting}
+                        className={`w-full px-4 py-3 rounded-lg border bg-white/50 dark:bg-slate-900/50 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed ${
+                          errors.phone ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20' : 'border-slate-200 dark:border-slate-800'
+                        }`}
+                        placeholder="+91 98765 43210"
+                      />
+                      {errors.phone && <p className="text-rose-500 text-xs mt-1 font-medium">{errors.phone}</p>}
+                    </div>
+
                     {/* Subject Input */}
                     <div>
                       <label htmlFor="subject" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wide">
-                        Subject
+                        Subject <span className="text-violet-500">*</span>
                       </label>
                       <input
                         type="text"
@@ -200,8 +359,9 @@ const Contact = () => {
                         id="subject"
                         value={formData.subject}
                         onChange={handleChange}
-                        className={`w-full px-4 py-3 rounded-lg border bg-white/50 dark:bg-slate-900/50 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all duration-200 ${
-                          errors.subject ? 'border-rose-500' : 'border-slate-200 dark:border-slate-800'
+                        disabled={submitting}
+                        className={`w-full px-4 py-3 rounded-lg border bg-white/50 dark:bg-slate-900/50 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed ${
+                          errors.subject ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20' : 'border-slate-200 dark:border-slate-800'
                         }`}
                         placeholder="Project Partnership Inquiry"
                       />
@@ -211,7 +371,7 @@ const Contact = () => {
                     {/* Message Box */}
                     <div>
                       <label htmlFor="message" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wide">
-                        Message
+                        Message <span className="text-violet-500">*</span>
                       </label>
                       <textarea
                         name="message"
@@ -219,10 +379,11 @@ const Contact = () => {
                         rows="4"
                         value={formData.message}
                         onChange={handleChange}
-                        className={`w-full px-4 py-3 rounded-lg border bg-white/50 dark:bg-slate-900/50 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all duration-200 ${
-                          errors.message ? 'border-rose-500' : 'border-slate-200 dark:border-slate-800'
+                        disabled={submitting}
+                        className={`w-full px-4 py-3 rounded-lg border bg-white/50 dark:bg-slate-900/50 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed ${
+                          errors.message ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20' : 'border-slate-200 dark:border-slate-800'
                         }`}
-                        placeholder="Hello, I would like to discuss..."
+                        placeholder="Hello, I would like to discuss a project..."
                       />
                       {errors.message && <p className="text-rose-500 text-xs mt-1 font-medium">{errors.message}</p>}
                     </div>
@@ -235,7 +396,7 @@ const Contact = () => {
                   >
                     {submitting ? (
                       <>
-                        <FaSpinner className="animate-spin" /> Sending...
+                        <FaSpinner className="animate-spin" /> Sending Message...
                       </>
                     ) : (
                       <>
