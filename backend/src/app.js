@@ -14,23 +14,41 @@ app.set('trust proxy', 1);
 // Security Headers
 app.use(helmet());
 
-// Cross-Origin Resource Sharing (CORS) Configuration
+// Robust Cross-Origin Resource Sharing (CORS) Configuration
 const corsOptions = {
   origin: (origin, callback) => {
-    // Allow requests with no origin (like mobile apps, curl, or Postman)
+    // 1. Allow requests with no origin (like mobile apps, curl, Postman, server-to-server)
     if (!origin) return callback(null, true);
 
     const allowedOrigins = config.frontendUrls;
-    
-    // Check exact match or localhost in dev mode
-    const isAllowed = allowedOrigins.includes(origin) ||
-      (!config.isProduction && (origin.includes('localhost') || origin.includes('127.0.0.1')));
+
+    // 2. Allow if wildcard '*' is configured in FRONTEND_URL
+    if (allowedOrigins.includes('*') || process.env.FRONTEND_URL === '*') {
+      return callback(null, true);
+    }
+
+    // 3. Allow all Vercel deployments (preview & production URLs)
+    if (origin.endsWith('.vercel.app') || origin.includes('vercel.app')) {
+      return callback(null, true);
+    }
+
+    // 4. Allow localhost during development
+    if (origin.includes('localhost') || origin.includes('127.0.0.1')) {
+      return callback(null, true);
+    }
+
+    // 5. Check exact match from allowed list (e.g. custom domains)
+    const isAllowed = allowedOrigins.some((allowed) => {
+      return allowed.replace(/\/$/, '') === origin.replace(/\/$/, '');
+    });
 
     if (isAllowed) {
       return callback(null, true);
-    } else {
-      return callback(new Error(`CORS Error: Origin ${origin} not allowed by CORS policy.`));
     }
+
+    console.warn(`[CORS Blocked] Origin not allowed: ${origin}`);
+    // Return false instead of throwing error so preflight can respond with standard headers
+    return callback(null, false);
   },
   methods: ['GET', 'POST', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
@@ -38,7 +56,9 @@ const corsOptions = {
   maxAge: 86400, // 24 hours
 };
 
+// Enable CORS for all routes and handle preflight requests
 app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 // Body Parser with payload size limit
 app.use(express.json({ limit: '50kb' }));

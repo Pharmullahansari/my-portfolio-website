@@ -20,7 +20,7 @@ const config = {
 
   // Resend API & Email
   resendApiKey: process.env.RESEND_API_KEY || '',
-  contactEmail: process.env.CONTACT_EMAIL || 'pharmullahansari2076@gmail.com',
+  contactEmail: process.env.CONTACT_EMAIL || 'testing70614@gmail.com',
   fromEmail: process.env.FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>',
 
   // Rate Limiting
