@@ -25,13 +25,8 @@ pool.on('error', (err) => {
  * Execute parameterized SQL query
  */
 const query = async (text, params) => {
-  const start = Date.now();
   try {
     const res = await pool.query(text, params);
-    const duration = Date.now() - start;
-    if (config.nodeEnv === 'development') {
-      console.log('[DB Query]', { text, duration: `${duration}ms`, rows: res.rowCount });
-    }
     return res;
   } catch (error) {
     console.error('[DB Query Error]', { text, error: error.message });
