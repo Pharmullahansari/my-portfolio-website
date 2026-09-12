@@ -1,12 +1,58 @@
-const { Pool } = require('pg');
+const { Pool, Client } = require('pg');
 const config = require('./env');
 
-// Determine SSL mode based on connection string or environment
+// Parse database details from connection string
 const isCloudDatabase = config.databaseUrl.includes('neon.tech') ||
   config.databaseUrl.includes('supabase.co') ||
   config.databaseUrl.includes('render.com') ||
   config.databaseUrl.includes('sslmode=require') ||
   config.isProduction;
+
+/**
+ * Helper to ensure target database (e.g. portfolio_db) exists on local PostgreSQL
+ */
+const ensureDatabaseExists = async () => {
+  if (isCloudDatabase) return; // Cloud DBs like Neon create databases via dashboard
+
+  try {
+    const url = new URL(config.databaseUrl);
+    const targetDbName = url.pathname.replace(/^\//, '') || 'portfolio_db';
+
+    // If already using default postgres, no creation needed
+    if (targetDbName === 'postgres') return;
+
+    // Connect to default 'postgres' database to check/create target database
+    const adminUrl = new URL(config.databaseUrl);
+    adminUrl.pathname = '/postgres';
+
+    const adminClient = new Client({
+      connectionString: adminUrl.toString(),
+      ssl: false,
+    });
+
+    await adminClient.connect();
+    
+    // Check if target database exists
+    const checkRes = await adminClient.query(
+      'SELECT 1 FROM pg_database WHERE datname = $1;',
+      [targetDbName]
+    );
+
+    if (checkRes.rowCount === 0) {
+      console.log(`[DB] Database "${targetDbName}" does not exist. Auto-creating database "${targetDbName}"...`);
+      // Escape database name safely
+      await adminClient.query(`CREATE DATABASE "${targetDbName}";`);
+      console.log(`[DB] Database "${targetDbName}" created successfully!`);
+    }
+
+    await adminClient.end();
+  } catch (err) {
+    // Ignore error if already exists or permission issues, pool will handle connection
+    if (config.nodeEnv === 'development') {
+      console.log('[DB Auto-Create Notice]', err.message);
+    }
+  }
+};
 
 const pool = new Pool({
   connectionString: config.databaseUrl,
@@ -39,10 +85,14 @@ const query = async (text, params) => {
  */
 const initializeDatabase = async () => {
   try {
+    // 1. Ensure portfolio_db exists
+    await ensureDatabaseExists();
+
+    // 2. Connect to portfolio_db
     const client = await pool.connect();
     console.log('[DB] Successfully connected to PostgreSQL database');
     
-    // Auto-create contact_messages table if not exists (frictionless setup)
+    // 3. Auto-create contact_messages table if not exists
     await client.query(`
       CREATE TABLE IF NOT EXISTS contact_messages (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
